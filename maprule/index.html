@@ -1,0 +1,1221 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://monarch-initiative.github.io/mondo-ai/maprule/">
+      
+      
+        <link rel="prev" href="../mapping-review-guide/">
+      
+      
+        <link rel="next" href="../evidence/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Curation Rules - mondo-ai</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/ansi-colours.css">
+    
+      <link rel="stylesheet" href="../css/jupyter-cells.css">
+    
+      <link rel="stylesheet" href="../css/pandas-dataframe.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mapping-curation-rules-maprule" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="mondo-ai" class="md-header__button md-logo" aria-label="mondo-ai" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            mondo-ai
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Curation Rules
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/monarch-initiative/mondo-ai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="mondo-ai" class="md-nav__button md-logo" aria-label="mondo-ai" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    mondo-ai
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/monarch-initiative/mondo-ai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology Alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapping-review-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping Review Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curation Rules
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curation Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generated-artefacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generated artefacts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-ev-evidence-for-sameness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family EV — Evidence for sameness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-sc-scope-granularity-and-undefined-subsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family SC — Scope, granularity and undefined subsets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-pr-predicate-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family PR — Predicate selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-st-structural-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family ST — Structural integrity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-rj-rejection-grounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family RJ — Rejection grounds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-cm-conceptual-model-conflation-disease-phenotype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family CM — Conceptual model conflation (disease / phenotype)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence Browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generated-artefacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generated artefacts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-ev-evidence-for-sameness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family EV — Evidence for sameness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-sc-scope-granularity-and-undefined-subsets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family SC — Scope, granularity and undefined subsets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-pr-predicate-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family PR — Predicate selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-st-structural-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family ST — Structural integrity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-rj-rejection-grounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family RJ — Rejection grounds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#family-cm-conceptual-model-conflation-disease-phenotype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Family CM — Conceptual model conflation (disease / phenotype)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mapping-curation-rules-maprule">Mapping curation rules — <code>maprule</code></h1>
+<p>A registry of named, citable rules for curating and reviewing mappings.</p>
+<p>You can never determine the correctness of a mapping in the abstract — only whether, <em>under the curation rules declared for the set</em>, subject and object relate the way the predicate claims. Writing the rules down is what makes a mapping set reviewable rather than merely asserted, and giving each one a stable id is what lets a mapping row cite it in a single cell.</p>
+<p><strong>Namespace:</strong> <code>maprule:</code> → <code>https://w3id.org/mapping-rules/</code></p>
+<p>In SSSOM, rules are cited in the URI-valued <code>curation_rule</code> slot, pipe-separated:</p>
+<pre><code>curation_rule    maprule:EV-002|maprule:SC-001|maprule:PR-002
+</code></pre>
+<p>That row says three things a bare <code>skos:narrowMatch</code> cannot: the labels agreed after normalisation, the object turned out to be a residual rubric, and the predicate was chosen because the object is the narrower concept.</p>
+<h2 id="reading-the-tables">Reading the tables</h2>
+<p>Two columns carry machine-readable consequences rather than description:</p>
+<ul>
+<li><strong>blocks</strong> — this rule, once it fires, blocks <code>skos:exactMatch</code>. The pipeline never downgrades such a match on its own authority; it routes the pair to adjudication.</li>
+<li><strong>rejects</strong> — this rule is a terminal reason not to map at all.</li>
+</ul>
+<h2 id="generated-artefacts">Generated artefacts</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vocabulary/maprule.ttl</code></td>
+<td>SKOS concept scheme, so the CURIEs resolve to definitions</td>
+</tr>
+<tr>
+<td><code>vocabulary/maprule.yaml</code></td>
+<td>LinkML enum, to import and validate against</td>
+</tr>
+<tr>
+<td><code>docs/maprule.md</code></td>
+<td>this page</td>
+</tr>
+</tbody>
+</table>
+<p>All three are generated from <code>src/mondo_ai/align/rules.py</code> by <code>just align-valueset</code>. A test fails if they drift, so the registry the code cites and the registry the set publishes cannot disagree.</p>
+<h2 id="family-ev-evidence-for-sameness">Family <code>EV</code> — Evidence for sameness</h2>
+<p>What was actually observed that supports the mapping. Records evidence, not a verdict.</p>
+<table>
+<thead>
+<tr>
+<th>rule</th>
+<th>title</th>
+<th>blocks</th>
+<th>rejects</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EV-001</code></td>
+<td>exact match on primary label</td>
+<td></td>
+<td></td>
+<td>Subject and object primary labels are identical. High confidence, very low cost.</td>
+</tr>
+<tr>
+<td><code>EV-002</code></td>
+<td>exact match on normalised label</td>
+<td></td>
+<td></td>
+<td>Identical after non-semantic normalisation only (case, accents, punctuation, whitespace). Equivalent in strength to EV-001.</td>
+</tr>
+<tr>
+<td><code>EV-003</code></td>
+<td>exact match on exact synonym</td>
+<td></td>
+<td></td>
+<td>One side's primary label equals the other's exact synonym. Medium-to-high confidence.</td>
+</tr>
+<tr>
+<td><code>EV-004</code></td>
+<td>match after declared lexical transformation</td>
+<td></td>
+<td></td>
+<td>Matched only after a documented, bounded rewrite (possessive, word order, British/American spelling, disease/disorder). The rule is recorded in subject_preprocessing.</td>
+</tr>
+<tr>
+<td><code>EV-005</code></td>
+<td>proxy mapping via third resource</td>
+<td></td>
+<td></td>
+<td>Both sides already map to the same concept in a trusted third resource.</td>
+</tr>
+<tr>
+<td><code>EV-006</code></td>
+<td>lexical similarity only</td>
+<td></td>
+<td></td>
+<td>Low edit distance, or one label contained in the other. Low confidence — never sufficient alone for exactMatch.</td>
+</tr>
+<tr>
+<td><code>EV-007</code></td>
+<td>synonym similarity</td>
+<td></td>
+<td></td>
+<td>Non-exact synonym overlap. Low confidence, not sufficient alone.</td>
+</tr>
+<tr>
+<td><code>EV-008</code></td>
+<td>hierarchical corroboration</td>
+<td></td>
+<td></td>
+<td>Parents, children or linked features are comparable. Medium confidence. A failing hierarchical comparison is weak evidence against, because primary organising relationships rarely correspond across semantic spaces.</td>
+</tr>
+<tr>
+<td><code>EV-009</code></td>
+<td>definition comparison</td>
+<td></td>
+<td></td>
+<td>Textual definitions were compared. Medium-to-high confidence, high cost.</td>
+</tr>
+<tr>
+<td><code>EV-010</code></td>
+<td>full expert review</td>
+<td></td>
+<td></td>
+<td>An expert aggregated hierarchy, axioms, definitions and external sources.</td>
+</tr>
+<tr>
+<td><code>EV-011</code></td>
+<td>external source confirmation</td>
+<td></td>
+<td></td>
+<td>The mapping is asserted by the source itself, via an explicit exact match.</td>
+</tr>
+<tr>
+<td><code>EV-012</code></td>
+<td>automated adjudication over retrieved candidates</td>
+<td></td>
+<td></td>
+<td>Candidates were retrieved lexically and a model judged equivalence. Records the reasoning; does not by itself license a curated assertion.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="family-sc-scope-granularity-and-undefined-subsets">Family <code>SC</code> — Scope, granularity and undefined subsets</h2>
+<p>Where the two concepts differ in extension rather than in kind.</p>
+<table>
+<thead>
+<tr>
+<th>rule</th>
+<th>title</th>
+<th>blocks</th>
+<th>rejects</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SC-001</code></td>
+<td>undefined residual subset ("Other X")</td>
+<td>✓</td>
+<td></td>
+<td>Object is a semantically undefined remainder class. MUST NOT be an exactMatch, even when the subject disease is listed under it as an inclusion term.</td>
+</tr>
+<tr>
+<td><code>SC-002</code></td>
+<td>"unspecified" or "excluding X" rubric</td>
+<td>✓</td>
+<td></td>
+<td>Object is scoped by exclusion; its extension is not stable. MUST NOT be an exactMatch.</td>
+</tr>
+<tr>
+<td><code>SC-003</code></td>
+<td>"related conditions" grouping</td>
+<td>✓</td>
+<td></td>
+<td>Object is an open-ended association bucket. MUST be skos:relatedMatch.</td>
+</tr>
+<tr>
+<td><code>SC-004</code></td>
+<td>disjunctive rubric</td>
+<td>✓</td>
+<td></td>
+<td>Object names two or more distinct diseases and is broader by construction. Not an exactMatch.</td>
+</tr>
+<tr>
+<td><code>SC-005</code></td>
+<td>target finer than subject</td>
+<td>✓</td>
+<td></td>
+<td>Object is a site, laterality, encounter, severity or stage variant. Object is narrower.</td>
+</tr>
+<tr>
+<td><code>SC-006</code></td>
+<td>subtype under type-agnostic rubric</td>
+<td>✓</td>
+<td></td>
+<td>Subject is a subtype and the object is the rubric that abstracts over it. Object is broader. Not an exactMatch unless SC-008 is declared.</td>
+</tr>
+<tr>
+<td><code>SC-007</code></td>
+<td>rubric coextensive with subject</td>
+<td></td>
+<td></td>
+<td>The object's own subdivisions are all subtypes of the subject concept, so their extensions coincide. exactMatch is correct, including when the rubric's label carries 'unspecified'. Distinguishing this from SC-001 is the hardest judgement in this registry.</td>
+</tr>
+<tr>
+<td><code>SC-008</code></td>
+<td>granularity tolerance declared</td>
+<td></td>
+<td></td>
+<td>The use case explicitly permits mapping up to the next best available concept. The predicate MUST still reflect the true relation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="family-pr-predicate-selection">Family <code>PR</code> — Predicate selection</h2>
+<p>Which predicate the relation found actually licenses. Direction convention: in <code>subject predicate object</code>, <code>skos:narrowMatch</code> means the OBJECT is narrower.</p>
+<table>
+<thead>
+<tr>
+<th>rule</th>
+<th>title</th>
+<th>blocks</th>
+<th>rejects</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PR-001</code></td>
+<td>same real-world concept</td>
+<td></td>
+<td></td>
+<td>Subject and object denote the same disease.</td>
+</tr>
+<tr>
+<td><code>PR-002</code></td>
+<td>object is a subclass</td>
+<td></td>
+<td></td>
+<td>No target concept equals the subject; the object is narrower → skos:narrowMatch.</td>
+</tr>
+<tr>
+<td><code>PR-003</code></td>
+<td>object is a superclass</td>
+<td></td>
+<td></td>
+<td>No target concept equals the subject; the object is broader → skos:broadMatch.</td>
+</tr>
+<tr>
+<td><code>PR-004</code></td>
+<td>object is a sibling</td>
+<td></td>
+<td></td>
+<td>→ skos:closeMatch.</td>
+</tr>
+<tr>
+<td><code>PR-005</code></td>
+<td>conceptually related only</td>
+<td></td>
+<td></td>
+<td>No exact, broad, narrow or close fit → skos:relatedMatch. Should be rare.</td>
+</tr>
+<tr>
+<td><code>PR-006</code></td>
+<td>exactMatch is not OWL equivalence</td>
+<td></td>
+<td></td>
+<td>skos:exactMatch asserts referential sameness for integration purposes, not owl:equivalentClass.</td>
+</tr>
+<tr>
+<td><code>PR-007</code></td>
+<td>prefer exact or broad</td>
+<td></td>
+<td></td>
+<td>closeMatch and relatedMatch are hard to use analytically; an exclusion reason MUST be given where the external concept is out of scope.</td>
+</tr>
+<tr>
+<td><code>PR-008</code></td>
+<td>ambiguity is not a match</td>
+<td>✓</td>
+<td></td>
+<td>Two or more equally defensible candidates → assert nothing.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="family-st-structural-integrity">Family <code>ST</code> — Structural integrity</h2>
+<p>Checks over the set rather than the row. Violations are set-level defects.</p>
+<table>
+<thead>
+<tr>
+<th>rule</th>
+<th>title</th>
+<th>blocks</th>
+<th>rejects</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ST-001</code></td>
+<td>proxy merge</td>
+<td></td>
+<td></td>
+<td>Two object concepts from one resource both exactMatch a single subject. Disallowed for precise mappings; a core curator must resolve it.</td>
+</tr>
+<tr>
+<td><code>ST-002</code></td>
+<td>reverse proxy merge</td>
+<td></td>
+<td></td>
+<td>Two subject concepts both exactMatch a single object id. Disallowed at every tier.</td>
+</tr>
+<tr>
+<td><code>ST-003</code></td>
+<td>object identifier must exist</td>
+<td>✓</td>
+<td>✓</td>
+<td>The object id must be a real, current identifier in the target vocabulary at the declared version.</td>
+</tr>
+<tr>
+<td><code>ST-004</code></td>
+<td>object must not be obsolete</td>
+<td>✓</td>
+<td>✓</td>
+<td>Deprecated or obsoleted target concepts must not carry exact matches.</td>
+</tr>
+<tr>
+<td><code>ST-005</code></td>
+<td>identifier is not a code</td>
+<td>✓</td>
+<td>✓</td>
+<td>The object id is a chapter range or belongs to a different vocabulary than its prefix claims. Invalid regardless of the label's plausibility.</td>
+</tr>
+<tr>
+<td><code>ST-006</code></td>
+<td>subject must be in scope</td>
+<td>✓</td>
+<td></td>
+<td>The subject must be a disease, not a phenotypic feature or a gene.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="family-rj-rejection-grounds">Family <code>RJ</code> — Rejection grounds</h2>
+<p>Terminal outcomes. A rejection is a finding and is recorded, not dropped.</p>
+<table>
+<thead>
+<tr>
+<th>rule</th>
+<th>title</th>
+<th>blocks</th>
+<th>rejects</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RJ-001</code></td>
+<td>no candidate found</td>
+<td></td>
+<td>✓</td>
+<td>Nothing in the target vocabulary denotes this concept.</td>
+</tr>
+<tr>
+<td><code>RJ-002</code></td>
+<td>ambiguous candidates</td>
+<td></td>
+<td>✓</td>
+<td>Several defensible candidates, none clearly best.</td>
+</tr>
+<tr>
+<td><code>RJ-003</code></td>
+<td>homonym</td>
+<td></td>
+<td>✓</td>
+<td>Labels agree but the concepts differ — the classic failure mode of label-only evidence.</td>
+</tr>
+<tr>
+<td><code>RJ-004</code></td>
+<td>token overlap only</td>
+<td></td>
+<td>✓</td>
+<td>Candidate shares words but denotes a different disease. Retrieval noise.</td>
+</tr>
+<tr>
+<td><code>RJ-005</code></td>
+<td>target out of scope</td>
+<td>✓</td>
+<td>✓</td>
+<td>The target concept is not a disease under the subject resource's model.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="family-cm-conceptual-model-conflation-disease-phenotype">Family <code>CM</code> — Conceptual model conflation (disease / phenotype)</h2>
+<p>The two resources hold genuinely different models of what an entity is, and the curator crossed that boundary knowingly. Conflation is a decision, not an error.</p>
+<table>
+<thead>
+<tr>
+<th>rule</th>
+<th>title</th>
+<th>blocks</th>
+<th>rejects</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CM-001</code></td>
+<td>disease/disorder conflation</td>
+<td></td>
+<td></td>
+<td>Subject and object are technically distinct as disease vs disorder; conflated as acceptable.</td>
+</tr>
+<tr>
+<td><code>CM-002</code></td>
+<td>disease/phenotype conflation, murky case</td>
+<td></td>
+<td></td>
+<td>The object is modelled as a sign, symptom or clinical finding while the subject is a disease, and the distinction is genuinely unclear. Conflated to avoid losing associations. Acceptable.</td>
+</tr>
+<tr>
+<td><code>CM-003</code></td>
+<td>disease/phenotype distinction clear-cut</td>
+<td>✓</td>
+<td>✓</td>
+<td>Same shape as CM-002 but the distinction is unambiguous. Rejection ground.</td>
+</tr>
+<tr>
+<td><code>CM-004</code></td>
+<td>finding-vs-disorder conflation</td>
+<td></td>
+<td></td>
+<td>Target separates clinical finding from disorder, as SNOMED does. Conflated deliberately.</td>
+</tr>
+<tr>
+<td><code>CM-005</code></td>
+<td>etiological vs phenomenological divergence</td>
+<td></td>
+<td></td>
+<td>The same clinical picture is individuated by cause in one resource and by presentation in the other. Conflated where the use case does not distinguish them.</td>
+</tr>
+<tr>
+<td><code>CM-006</code></td>
+<td>susceptibility vs disease</td>
+<td>✓</td>
+<td>✓</td>
+<td>Subject is a susceptibility or predisposition locus; object is the clinical disease. Rejection ground — these are not the same entity.</td>
+</tr>
+<tr>
+<td><code>CM-007</code></td>
+<td>gene-centric vs disease-centric</td>
+<td>✓</td>
+<td>✓</td>
+<td>One side denotes a gene or molecular defect, the other a disease. Rejection ground.</td>
+</tr>
+<tr>
+<td><code>CM-008</code></td>
+<td>cross-species analog</td>
+<td></td>
+<td></td>
+<td>Entities are analogous across organisms rather than identical. Conflate only if the use case explicitly permits it.</td>
+</tr>
+<tr>
+<td><code>CM-009</code></td>
+<td>injury/event vs inherited condition</td>
+<td>✓</td>
+<td>✓</td>
+<td>Target rubric denotes an acute event or procedural complication where the subject denotes an inherited trait. Rejection ground.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "content.code.copy", "navigation.instant", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

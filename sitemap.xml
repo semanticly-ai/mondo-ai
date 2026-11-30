@@ -2,10 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://monarch-initiative.github.io/mondo-ai/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <lastmod>2026-11-30</lastmod>
     </url>
     <url>
          <loc>https://monarch-initiative.github.io/mondo-ai/about/</loc>
-         <lastmod>2026-01-05</lastmod>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/mondo-ai/alignment/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/mondo-ai/mapping-review-guide/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/mondo-ai/maprule/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/mondo-ai/pipeline/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://monarch-initiative.github.io/mondo-ai/evidence/</loc>
+         <lastmod>2026-11-30</lastmod>
     </url>
 </urlset>

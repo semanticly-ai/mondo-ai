@@ -1,0 +1,1550 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://monarch-initiative.github.io/mondo-ai/alignment/">
+      
+      
+        <link rel="prev" href="../pipeline/">
+      
+      
+        <link rel="next" href="../mapping-review-guide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Ontology Alignment - mondo-ai</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/ansi-colours.css">
+    
+      <link rel="stylesheet" href="../css/jupyter-cells.css">
+    
+      <link rel="stylesheet" href="../css/pandas-dataframe.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ontology-alignment" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="mondo-ai" class="md-header__button md-logo" aria-label="mondo-ai" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            mondo-ai
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ontology Alignment
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/monarch-initiative/mondo-ai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="mondo-ai" class="md-nav__button md-logo" aria-label="mondo-ai" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    mondo-ai
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/monarch-initiative/mondo-ai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology Alignment
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology Alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-the-rules-matter-more-than-the-matching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the rules matter more than the matching
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-acquire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 · Acquire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 · Index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 · Candidates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-features-and-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 · Features and flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-the-deterministic-ladder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 · The deterministic ladder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-agentic-adjudication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · Agentic adjudication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6b-consistency-conditioning-boomer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6b · Consistency conditioning (Boomer)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-triage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7 · Triage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evaluation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measured-on-the-reference-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measured on the reference run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seeded-pairs-reconciliation-mondo-snomed-ct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seeded pairs: reconciliation (Mondo × SNOMED CT)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-new-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new pair
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mapping-review-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping Review Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maprule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curation Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence Browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-the-rules-matter-more-than-the-matching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the rules matter more than the matching
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-acquire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 · Acquire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 · Index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 · Candidates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-features-and-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 · Features and flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-the-deterministic-ladder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 · The deterministic ladder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-agentic-adjudication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · Agentic adjudication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6b-consistency-conditioning-boomer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6b · Consistency conditioning (Boomer)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-triage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7 · Triage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evaluation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measured-on-the-reference-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measured on the reference run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seeded-pairs-reconciliation-mondo-snomed-ct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seeded pairs: reconciliation (Mondo × SNOMED CT)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-new-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new pair
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="ontology-alignment">Ontology alignment</h1>
+<p>An end-to-end pipeline that turns two resources into an SSSOM mapping set where <strong>every row
+names the curation rules its verdict rests on</strong>, and a triage table that says which rows need
+a human.</p>
+<p>Design and rationale: <a href="https://github.com/monarch-initiative/mondo-ai/blob/main/specs/2026-09-25-agentic-ontology-alignment-design.md"><code>specs/2026-09-25-agentic-ontology-alignment-design.md</code></a>.</p>
+<p>Reviewing the output is a separate skill with its own audience: see the
+<a href="../mapping-review-guide/">Mondo Mapping Review guide</a>, written for domain experts with no
+ontology background, whose verdicts are the gold standard this pipeline's precision is measured
+against.</p>
+<h2 id="why-the-rules-matter-more-than-the-matching">Why the rules matter more than the matching</h2>
+<p>Retrieval is the cheap part of building a crosswalk. The expensive part is deciding whether two
+concepts denote the same thing, and the expensive-and-usually-skipped part is recording <em>why</em>,
+so that the decision is reviewable and a curator's time goes only where it changes an outcome.</p>
+<p>As the OBO Academy puts it: you can never determine the correctness of a mapping in the
+abstract — only whether, under the curation rules declared for the set, subject and object
+relate the way the predicate claims. So this pipeline treats the rule registry as data. Every
+verdict cites ids from it, the adjudicating model is given it, and the report counts it.</p>
+<p>Run <code>mondo-ai align rules</code> (or <code>just align-rules</code>) to see the registry. Six families:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>What it judges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EV</code></td>
+<td>evidence for sameness — what was actually observed</td>
+</tr>
+<tr>
+<td><code>SC</code></td>
+<td>scope and granularity — where extensions differ</td>
+</tr>
+<tr>
+<td><code>PR</code></td>
+<td>predicate selection</td>
+</tr>
+<tr>
+<td><code>ST</code></td>
+<td>structural integrity of the set</td>
+</tr>
+<tr>
+<td><code>RJ</code></td>
+<td>rejection grounds</td>
+</tr>
+<tr>
+<td><code>CM</code></td>
+<td>conceptual-model conflation (disease vs phenotype vs susceptibility vs gene)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quick-start">Quick start</h2>
+<pre><code class="language-bash">just align-download                 # Mondo + ICD-10-CM, with checksums
+just align-smoke 300                # 300 subjects end to end, in seconds
+just align-icd10cm                  # the full reference run
+just align-report                   # read the report
+just align-queue mondo-icd10cm 30   # the top of the review queue
+</code></pre>
+<h2 id="the-pipeline">The pipeline</h2>
+<p>Seven stages. One through five and seven are deterministic and reproducible; six is not, and
+is fenced off, cached, and separately labelled in the output.</p>
+<pre><code> 1 acquire → 2 index → 3 candidates → 4 features → 5 deterministic ladder
+                                                            │
+                                                settled ────┤──── unsettled
+                                                            │          │
+                                                            │    6 agentic adjudication
+                                                            │          │
+                                                            └─────┬────┘
+                                                                  ▼
+                                            7 triage + structural checks + emit
+</code></pre>
+<h3 id="1-acquire">1 · Acquire</h3>
+<p>A resource is anything reducible to concepts with identifiers, labels, synonyms, definitions
+and parents. Adapters: <code>obo</code>, <code>obojson</code>, <code>owl</code> (streaming, via pyoxigraph), <code>sssom</code>, <code>tsv</code>,
+<code>yaml</code>. Format is <strong>declared in the config, never sniffed</strong>. Downloads are <code>just</code> recipes with
+recorded checksums; nothing in the Python fetches implicitly.</p>
+<h3 id="2-index">2 · Index</h3>
+<p>Four lookup surfaces over the object resource, in descending strength: the raw literal, the
+non-semantically normalised string, the string after one <em>named meaning-preserving rewrite</em>
+(possessive add/strip, <code>disease</code>↔<code>disorder</code>, arabic↔roman type numbers, British↔American
+spelling, comma inversion, <code>deficiency of X</code>↔<code>X deficiency</code>, …), and an IDF-weighted token
+index for retrieval. Every posting records which field it came from, because a hit on a primary
+label is <code>EV-001</code> and a hit on a synonym is <code>EV-003</code>.</p>
+<h3 id="3-candidates">3 · Candidates</h3>
+<p>Independent generators each contribute typed signals: exact lexical hits, rewrite hits, token
+retrieval, edit-1 neighbours, scope-widening rewrites, proxy mappings via a third resource, and
+hierarchical corroboration. The pool is capped globally <em>and per ICD three-character category</em>,
+so laterality subcodes (<code>M08.011</code>, <code>M08.012</code>, …) cannot crowd <code>M08 Juvenile arthritis</code> out of
+its own candidate list.</p>
+<h3 id="4-features-and-flags">4 · Features and flags</h3>
+<p>Each detector returns a citable rule id, not a private label:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Detects</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>residual rubric</td>
+<td>"Other X", "X, unspecified", "NEC", "NOS"</td>
+<td><code>SC-001</code>, <code>SC-002</code></td>
+</tr>
+<tr>
+<td>disjunction</td>
+<td>"Duchenne or Becker muscular dystrophy"</td>
+<td><code>SC-004</code></td>
+</tr>
+<tr>
+<td>finer variant</td>
+<td>laterality, site, stage, encounter</td>
+<td><code>SC-005</code></td>
+</tr>
+<tr>
+<td>numbered subtype</td>
+<td>"immunodeficiency 112", "complementation group C"</td>
+<td><code>SC-006</code></td>
+</tr>
+<tr>
+<td><strong>possibly coextensive</strong></td>
+<td>a residual rubric whose children are all subtypes of the subject</td>
+<td><code>SC-007</code></td>
+</tr>
+<tr>
+<td>susceptibility</td>
+<td>"susceptibility to", "predisposition"</td>
+<td><code>CM-006</code></td>
+</tr>
+<tr>
+<td>gene-level</td>
+<td>"<code>GENE</code>-related", "caused by mutation in"</td>
+<td><code>CM-007</code></td>
+</tr>
+<tr>
+<td>chapter range</td>
+<td><code>E00-E90</code>, or a foreign-shaped id</td>
+<td><code>ST-005</code></td>
+</tr>
+<tr>
+<td>off-category chapter</td>
+<td>ICD chapters R, S–T, V–Y, Z, O, P</td>
+<td><code>CM-002</code>/<code>CM-003</code>/<code>CM-009</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>SC-007</code> is the one that earns its keep. <code>E76.21 Morquio mucopolysaccharidoses</code> divides only
+into Morquio A, Morquio B and unspecified, so it <strong>is</strong> MPS IV — an <code>exactMatch</code>, despite the
+residual wording. <code>A41 Other sepsis</code> also subdivides into sepsis variants, and yet it is a
+genuine remainder, because its sibling <code>A40 Streptococcal sepsis</code> takes part of the same
+subject matter. Three conditions separate them: the subject must share a content token with
+the rubric's stem; every child must carry the whole stem; and no sibling may carry it. Passing
+never decides anything — it routes the pair to adjudication with the children listed, and
+raises the review priority.</p>
+<h3 id="5-the-deterministic-ladder">5 · The deterministic ladder</h3>
+<p>First rung that fires decides. The rung id travels with the row as <code>decision_path</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Condition</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D0</code></td>
+<td>object id is not a pullable code</td>
+<td>reject, <code>ST-005</code></td>
+</tr>
+<tr>
+<td><code>D1</code></td>
+<td>unique identical primary labels</td>
+<td><code>exactMatch</code> 0.99, <code>EV-001</code></td>
+</tr>
+<tr>
+<td><code>D2</code></td>
+<td>unique identical after non-semantic normalisation</td>
+<td><code>exactMatch</code> 0.97, <code>EV-002</code></td>
+</tr>
+<tr>
+<td><code>D3</code></td>
+<td>unique hit crossing into an exact synonym</td>
+<td><code>exactMatch</code> 0.92, <code>EV-003</code></td>
+</tr>
+<tr>
+<td><code>D4</code></td>
+<td>unique hit after one declared rewrite</td>
+<td><code>exactMatch</code>, <code>EV-004</code></td>
+</tr>
+<tr>
+<td><code>D5</code></td>
+<td>a D1–D4 hit <strong>blocked</strong> by a scope flag</td>
+<td>proposal only → adjudication</td>
+</tr>
+<tr>
+<td><code>D6</code></td>
+<td>two or more objects tie at the winning tier</td>
+<td>→ adjudication, <code>PR-008</code></td>
+</tr>
+<tr>
+<td><code>D7</code></td>
+<td>retrieval-only candidates above the viability floor</td>
+<td>→ adjudication</td>
+</tr>
+<tr>
+<td><code>D8</code></td>
+<td>retrieval returned token-overlap noise only</td>
+<td><code>NoTermFound</code> + <code>RJ-004</code></td>
+</tr>
+</tbody>
+</table>
+<p>The ladder's defining property is what it refuses to do: <strong>it never downgrades a blocked hit to
+a weaker predicate on its own authority.</strong> A lexical match against "Other porphyria" is real
+evidence about strings and no evidence about extension. Emitting <code>broadMatch</code> there would look
+like progress and would put an unreviewed guess in the file.</p>
+<h3 id="6-agentic-adjudication">6 · Agentic adjudication</h3>
+<p>Everything unsettled, highest priority first, in batches, through the Anthropic API with
+structured output. Three commitments, all about not trusting the model:</p>
+<ul>
+<li><strong>It cannot invent an identifier.</strong> Responses are validated against the ids that were
+  offered. A hallucinated id is retried once in isolation, then routed to expert review with
+  <code>RJ-002</code> — never repaired or guessed at.</li>
+<li><strong>It cannot skip the rules.</strong> The registry is in the system prompt and the schema requires
+  ids from it. An unknown rule id is dropped and the drop is noted in the justification.</li>
+<li><strong>Its output is a proposal.</strong> Every agent row carries <code>semapv:CompositeMatching</code> and is
+  Tier 3 under the Mondo Mapping Curation Guide.</li>
+</ul>
+<p>Responses are cached by item content plus model id, so a rerun costs nothing and a changed
+candidate pool invalidates exactly the items whose pool changed.</p>
+<h3 id="6b-consistency-conditioning-boomer">6b · Consistency conditioning (Boomer)</h3>
+<p>Everything above scores a row <strong>locally</strong>: one subject, its candidates, its flags. What that
+cannot see is that accepting this row makes another impossible — that two Mondo terms cannot
+both be exactly <code>A30.1</code>, or that a mapping into a child code contradicts a mapping into its
+parent.</p>
+<p><a href="https://github.com/INCATools/boomer">Boomer</a> can. Every asserted mapping goes in as a
+<em>hypothesis</em> with the pipeline's confidence as its prior; both sources' subclass axioms over
+the mapped signature go in as <em>hard constraints</em>; Boomer partitions the hypotheses into
+cliques and returns the most probable assignment that is actually consistent.</p>
+<p>Two columns come back, and their definitions are worth reading carefully because "prior" and
+"posterior" are easy to print and easy to misread:</p>
+<p><code>boomer_prior</code>
+: The probability this pipeline put on the relation it asserted, before Boomer saw it —
+  exactly the ptable cell that went in. Per mapping, exact.</p>
+<p><code>boomer_posterior</code>
+: That same relation's probability after conditioning, as a <strong>max-marginal</strong>. For each
+  relation the mapping could take, the score of the best consistent assignment of its whole
+  clique under that choice, normalised across the choices.</p>
+<p>A max-marginal is not a sum-marginal: it asks "how much mass does the best world containing
+this claim carry, against the best worlds containing its rivals", not "summed over all
+worlds". Boomer 0.2 reports MAP assignments and subsequent solution <em>scores</em>, not
+per-hypothesis sums, so the max-marginal is what its output actually supports — and calling it
+a marginal posterior without that qualification would overstate it.</p>
+<p>Mechanically, the posterior takes a second Boomer pass. For each mapping and each relation it
+has prior mass on, a renamed copy of its clique pins that choice; all copies go into one
+invocation, because Boomer partitions by connectivity and renamed copies are disconnected by
+construction. The pin's own mass is then subtracted back out in log space and the real prior
+added in its place, so the pin acts purely as a constraint:</p>
+<pre><code>score(r) = clique_score(variant) − log PIN_MASS + log prior(m = r)
+</code></pre>
+<p>The consequence is also the test that the arithmetic is right: <strong>for a mapping nothing
+constrains, every completion scores the same and the posterior comes out equal to the prior.</strong>
+On the reference run that holds exactly for all 1,956 unconstrained mappings.</p>
+<p>Where the two diverge, the row is a finding. <code>boomer_conflict</code> — the probability consistency
+took off our claim — is a triage component in its own right, weighted 0.15.</p>
+<p>Failure is not fatal: a missing binary, a timeout or an unsolvable input degrades to empty
+Boomer columns and a recorded reason. Conditioning is additional evidence, not a prerequisite.</p>
+<h3 id="7-triage">7 · Triage</h3>
+<p>Set-level checks first, because they are invisible row by row: reverse proxy merges (<code>ST-002</code> —
+two subjects claiming the same code as an exact match), proxy merges (<code>ST-001</code>), and
+conflations the run did not declare.</p>
+<p>Then a tier per subject:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AUTO_ACCEPT</code></td>
+<td>strong deterministic rung, no flag, no ambiguity, no conflation</td>
+</tr>
+<tr>
+<td><code>SPOT_CHECK</code></td>
+<td>defensible, but weaker rung, single agent verdict, or a permitted conflation</td>
+</tr>
+<tr>
+<td><code>EXPERT_REVIEW</code></td>
+<td>an adjudicator looked and a human has to decide</td>
+</tr>
+<tr>
+<td><code>QUEUED</code></td>
+<td>nobody has looked yet; the adjudication budget did not reach it</td>
+</tr>
+<tr>
+<td><code>REJECTED</code></td>
+<td>actively decided against, with a rule</td>
+</tr>
+<tr>
+<td><code>NO_MATCH</code></td>
+<td>recorded absence — <code>sssom:NoTermFound</code> + <code>RJ-001</code> / <code>RJ-004</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>AUTO_ACCEPT</code> means "no expert hour would change this", <strong>not</strong> "curated".</p>
+<p><code>QUEUED</code> and <code>EXPERT_REVIEW</code> are separate, and keeping them separate is what makes the table
+worth reading. With them collapsed, the first full Mondo run reported 89% <code>EXPERT_REVIEW</code>,
+which was true of neither the rows nor any curator's actual worklist. Separated, the same run
+reports 726 rows needing a human — 2.3% — and 23,538 waiting for budget.</p>
+<p>And a <code>review_priority</code> in [0,1] — a published weighted sum, not a learned score, so a curator
+can read why a row is near the top:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Weight</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ladder/agent disagreement</td>
+<td>0.22</td>
+<td>two independent methods conflict; highest-yield review</td>
+</tr>
+<tr>
+<td>agent uncertainty</td>
+<td>0.17</td>
+<td>the model says it is unsure</td>
+</tr>
+<tr>
+<td>Boomer conflict</td>
+<td>0.15</td>
+<td>consistency took probability off the relation we asserted</td>
+</tr>
+<tr>
+<td><code>possibly_coextensive</code></td>
+<td>0.13</td>
+<td>the registry's hardest judgement</td>
+</tr>
+<tr>
+<td>ambiguity</td>
+<td>0.10</td>
+<td><code>PR-008</code>: assert nothing, ask</td>
+</tr>
+<tr>
+<td>structural defect</td>
+<td>0.10</td>
+<td>set-level corruption a curator must resolve</td>
+</tr>
+<tr>
+<td>subject impact</td>
+<td>0.07</td>
+<td>a wrong grouping mapping propagates to descendants</td>
+</tr>
+<tr>
+<td>declared conflation</td>
+<td>0.06</td>
+<td>a conceptual-model boundary was crossed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="output">Output</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mappings.sssom.tsv</code></td>
+<td>the mapping set; non-standard columns declared in <code>extension_definitions</code></td>
+</tr>
+<tr>
+<td><code>system_table.tsv</code></td>
+<td>every subject, ranked by <code>review_priority</code> — the curation queue</td>
+</tr>
+<tr>
+<td><code>records.jsonl</code></td>
+<td>full audit trail: every candidate, signal, flag and verdict</td>
+</tr>
+<tr>
+<td><code>alignment.duckdb</code></td>
+<td>both tables, queryable</td>
+</tr>
+<tr>
+<td><code>report.md</code></td>
+<td>counts by tier, rules cited, evaluation, top of the queue</td>
+</tr>
+<tr>
+<td><code>disagreements.tsv</code></td>
+<td>where the run contradicts the source's own cross-references</td>
+</tr>
+<tr>
+<td><code>run.yaml</code></td>
+<td>config plus source checksums and timings</td>
+</tr>
+</tbody>
+</table>
+<p>Rules are cited <strong>by CURIE, not by prose</strong>. <code>curation_rule</code> is a URI-valued SSSOM slot, so a
+row says</p>
+<pre><code>curation_rule    maprule:EV-002|maprule:SC-001|maprule:PR-002
+</code></pre>
+<p>and the reader resolves it against the published value set. That row states three things a
+bare <code>skos:narrowMatch</code> cannot: the labels agreed after normalisation, the object turned out to
+be a residual rubric, and the predicate was chosen because the object is the narrower concept.
+The value set is generated from <code>src/mondo_ai/align/rules.py</code> by <code>just align-valueset</code> into
+three shapes — <code>vocabulary/maprule.ttl</code> (SKOS, so the CURIEs resolve),
+<code>vocabulary/maprule.yaml</code> (a LinkML enum) and <a href="../maprule/"><code>docs/maprule.md</code></a> — and a test
+fails if any of them drifts from the registry the code cites.</p>
+<p>Non-standard SSSOM columns are <strong>declared</strong>, not smuggled: <code>signals</code>, <code>decision_path</code>,
+<code>review_tier</code>, <code>review_priority</code>, <code>ambiguity_count</code>, <code>risk_flags</code>, <code>agent_confidence</code>,
+<code>agent_agreement</code>, <code>agent_alternatives</code>, <code>conflation_rules</code>, <code>deterministic_confidence</code>,
+<code>expert_question</code>, <code>mapping_tier</code>, <code>structural_flags</code>, <code>verdict_source</code>, and the Boomer set
+<code>boomer_prior</code>, <code>boomer_posterior</code>, <code>boomer_predicate</code>, <code>boomer_agrees</code>,
+<code>boomer_constrained</code>, <code>boomer_clique_size</code>, <code>boomer_clique_confidence</code>, <code>boomer_method</code>. An
+undeclared column is a column the next tool silently drops.</p>
+<p>The set-level <code>comment</code> carries the review protocol: source versions and checksums, the rules
+in force, the use case, and every conflation the set knowingly permits.</p>
+<h2 id="evaluation">Evaluation</h2>
+<p>Mondo asserts its own ICD-10-CM cross-references with precision qualifiers
+(<code>MONDO:equivalentTo</code>, <code>MONDO:mondoIsBroaderThanSource</code>, …). Those are <strong>held out entirely</strong> —
+not seeded as anchors, not used as proxy evidence — and then used as a gold standard.</p>
+<p>Scope is the whole design of the evaluation. Mondo cross-references only a small fraction of
+its terms to ICD-10-CM, and the absence of a cross-reference is not a claim that no code
+exists — usually it means nobody has curated that term against ICD-10-CM yet. So a subject is
+<strong>in scope</strong> only if it carries at least one qualified cross-reference to the object
+vocabulary. Predictions outside that scope are recorded as <code>novel_mapping</code> candidate additions
+and are not folded into precision in either direction. (Scoring them as errors was the first
+thing this pipeline did, and it reported 0.20 precision of which every single "error" was a
+plausible new mapping.)</p>
+<p>Reported per slice, per review tier and per rung, so "<code>AUTO_ACCEPT</code> is safe to ship" is a
+measured claim rather than a design intention. Plus a predicate confusion table and the
+disagreements, which are a curation finding in their own right:</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>novel_mapping</code></td>
+<td>out of scope; a candidate addition to the source</td>
+</tr>
+<tr>
+<td><code>different_object</code></td>
+<td>both assert an exact match, and they disagree</td>
+</tr>
+<tr>
+<td><code>declined_by_source</code></td>
+<td>the source cross-referenced this term and declined to call it equivalent — the strongest contradiction, because somebody looked</td>
+</tr>
+<tr>
+<td><code>missed</code></td>
+<td>an asserted exact match this pipeline did not find</td>
+</tr>
+</tbody>
+</table>
+<h2 id="measured-on-the-reference-run">Measured on the reference run</h2>
+<p>Mondo <code>2026-09-01</code> (32,109 active terms) × ICD-10-CM <code>2024ab</code> from mondo-ingest (97,903
+codes), agent budget 1,200 items on <code>claude-opus-5</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>deterministic stages</td>
+<td>~80s (load 4s, index 14s, candidates + ladder 64s)</td>
+</tr>
+<tr>
+<td>agent stage</td>
+<td>339s, 1,200 items at concurrency 12, 0 validation failures</td>
+</tr>
+<tr>
+<td>Boomer</td>
+<td>11s — 2,602 hypotheses, 249 interacting cliques, two passes</td>
+</tr>
+<tr>
+<td>cost</td>
+<td>$8.27 for 1,200 agent items — $0.0069 per item</td>
+</tr>
+<tr>
+<td><strong>exactMatch precision / recall / F1</strong></td>
+<td><strong>0.987 / 0.845 / 0.910</strong> in scope</td>
+</tr>
+<tr>
+<td><code>AUTO_ACCEPT</code> precision</td>
+<td><strong>0.989</strong> (462 TP, 5 FP)</td>
+</tr>
+<tr>
+<td>needs a human (<code>EXPERT_REVIEW</code>)</td>
+<td>731 rows, 2.3%</td>
+</tr>
+<tr>
+<td>waiting for budget (<code>QUEUED</code>)</td>
+<td>23,538 rows — finishing costs ~$162</td>
+</tr>
+<tr>
+<td>novel mapping candidates</td>
+<td>2,061</td>
+</tr>
+<tr>
+<td>reverse proxy merges found (<code>ST-002</code>)</td>
+<td>419</td>
+</tr>
+<tr>
+<td><strong>mappings overruled by consistency</strong></td>
+<td><strong>231</strong>, largest clique 6</td>
+</tr>
+</tbody>
+</table>
+<p>Recall is limited by the agent budget, not by the method: 90 of the 96 in-scope misses sit in
+<code>QUEUED</code>. The worklist breaks down as 457 structural defects, 221 ladder/agent disagreements
+and 48 <code>SC-007</code>-vs-<code>SC-001</code> judgements.</p>
+<p>Two findings worth naming, because they show the rules earning their keep:</p>
+<ul>
+<li>Mondo carries explicitly <strong>veterinary</strong> terms — "polydactyly, domestic cat", "persistent
+  right aortic arch, puma". ICD-10-CM is a human classification, so the adjudicator cited
+  <code>CM-008</code> (cross-species analog) 596 times and rejected almost all of them. Correct, and
+  invisible to any matcher without a conflation vocabulary.</li>
+<li>419 <strong>reverse proxy merges</strong> (<code>ST-002</code>): two Mondo terms claiming one ICD code as an exact
+  match. <code>A30.1</code> is claimed by both <em>tuberculoid leprosy</em> and <em>paucibacillary leprosy</em>;
+  <code>A48.0</code> by both <em>gas gangrene</em> and <em>infection due to Clostridium perfringens</em>. No single row
+  shows this, which is why the check is set-level and every subject involved is escalated.</li>
+<li>Consistency conditioning caught <code>MONDO:0009050 Cushing disease due to pituitary adenoma</code>
+  shipped as an <code>exactMatch</code> to <code>ICD10CM:E24 Cushing's syndrome</code> at confidence 0.88 — posterior
+  0.017, reassigned <code>broadMatch</code>. That is the <code>SC-006</code> example the rule registry is written
+  around, and the local scorers had accepted it. Also <code>Q05 Spina bifida</code> claimed exactly by
+  <em>spina bifida cystica</em>, <em>myelomeningocele</em> <strong>and</strong> <em>meningocele</em>, and <code>E23.0 Hypopituitarism</code>
+  by six Mondo terms.</li>
+</ul>
+<h2 id="cost">Cost</h2>
+<p>The agent stage is the only cost. <code>agent.max_items</code> caps it, highest priority first, and
+everything beyond the cap is queued as <code>EXPERT_REVIEW</code> with the reason recorded — never as a
+silent no-match. The report states the tokens spent, the cost per item, and the extrapolated
+cost of finishing the remaining queue, so raising the cap is an informed decision.</p>
+<h2 id="seeded-pairs-reconciliation-mondo-snomed-ct">Seeded pairs: reconciliation (Mondo × SNOMED CT)</h2>
+<p>Some pairs are not a cold start: mapping sets already exist, and the deliverable is every pair
+anyone has proposed, each with its evidence. Mondo × SNOMED CT has two such seeds, Mondo's own
+SCTID xrefs and OMOP's Mondo <code>Maps to</code> rows.</p>
+<pre><code class="language-bash">just align-snomed-prepare     # latest Mondo + mondo.sssom.tsv, SNOMED from the OMOP zip, OMOP seed
+just align-snomed             # deterministic: discovery, then reconciliation
+just align-reconciled         # consolidated pairs by status x tier
+just align-reconciled-status predicate_conflict
+</code></pre>
+<p><strong>Seeds never enter discovery.</strong> The ladder runs with both held out, so its evaluation stays
+honest and a string identity that backs a seed pair is independent of it. Seeds meet the run
+in a reconciliation stage afterwards (<code>reconcile:</code> in the config), which recomputes each
+pair's lexical evidence on the discovery code path and gives it a status:
+<code>corroborated</code>, <code>seed_only</code>, <code>discovery_only</code>, or one of the conflicts — <code>predicate_conflict</code>,
+<code>object_conflict</code> (<code>ST-001</code>), <code>reverse_proxy_merge</code> (<code>ST-002</code>), <code>rule_conflict</code>,
+<code>predicate_vs_lexical</code>, <code>consistency_conflict</code> (Boomer) — or a dead end: <code>inactive_target</code>
+(retired in SNOMED, successor named), <code>inactive_subject</code>, <code>unknown_target</code>.</p>
+<p><strong>Two seeds agreeing is not corroboration.</strong> OMOP's Mondo mappings repeat 69% of Mondo's own
+pairs verbatim; only lexical evidence or an adjudicator corroborates.</p>
+<p>Two extra files: <code>consolidated.sssom.tsv</code>, one row per pair, with lexmatch-style
+<code>match_string</code> / <code>subject_match_field</code> / <code>object_match_field</code> / <code>subject_preprocessing</code>; and
+<code>evidence.sssom.tsv</code>, one row per pair per line of evidence, each with its own
+<code>mapping_justification</code> and <code>mapping_source</code>. Design and first-run numbers:
+<code>specs/2026-11-06-mondo-snomed-alignment-design.md</code>.</p>
+<p>SNOMED CT is licensed. Its labels are in these outputs, which stay under the gitignored
+<code>alignments/</code> directory.</p>
+<h2 id="adding-a-new-pair">Adding a new pair</h2>
+<ol>
+<li>Copy <code>conf/align/mondo-icd10cm.yaml</code> and change the two resource blocks.</li>
+<li>State the <code>use_case</code> and list <code>conflations_permitted</code>. A <code>CM-*</code> the adjudicator invokes that
+   is not on that list escalates the row to <code>EXPERT_REVIEW</code>.</li>
+<li>Add a download recipe to <code>align.just</code>.</li>
+<li><code>just align-run conf/align/&lt;new&gt;.yaml</code> with <code>--limit 300 --max-agent-items 20</code> first.</li>
+<li>Then run it whole.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "content.code.copy", "navigation.instant", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

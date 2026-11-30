@@ -1,0 +1,1116 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://monarch-initiative.github.io/mondo-ai/mapping-review-guide/">
+      
+      
+        <link rel="prev" href="../alignment/">
+      
+      
+        <link rel="next" href="../maprule/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Mapping Review Guide - mondo-ai</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/ansi-colours.css">
+    
+      <link rel="stylesheet" href="../css/jupyter-cells.css">
+    
+      <link rel="stylesheet" href="../css/pandas-dataframe.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mondo-mapping-review-a-guide-for-domain-experts" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="mondo-ai" class="md-header__button md-logo" aria-label="mondo-ai" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            mondo-ai
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Mapping Review Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/monarch-initiative/mondo-ai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="mondo-ai" class="md-nav__button md-logo" aria-label="mondo-ai" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    mondo-ai
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/monarch-initiative/mondo-ai" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontology Alignment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping Review Guide
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapping Review Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-two-sides-are-different-kinds-of-thing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The two sides are different kinds of thing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-method-which-patients-does-the-code-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The method: which patients does the code cover?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The method: which patients does the code cover?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-word-does-all-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One word does all the work
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-one-mechanical-fact-to-memorise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The one mechanical fact to memorise
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2a-worked-examples-cystic-fibrosis-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2a. Worked examples: cystic fibrosis, end to end
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2a. Worked examples: cystic fibrosis, end to end">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-the-stated-reason-not-only-the-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the stated reason, not only the verdict
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-value-sets-answer-a-different-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Value sets answer a different question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-three-traps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The three traps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The three traps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-exception-and-it-is-the-hardest-call-in-the-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The exception, and it is the hardest call in the task
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-how-to-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. How to answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-happens-to-your-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What happens to your answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maprule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curation Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence Browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-two-sides-are-different-kinds-of-thing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The two sides are different kinds of thing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-method-which-patients-does-the-code-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The method: which patients does the code cover?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The method: which patients does the code cover?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-word-does-all-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One word does all the work
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-one-mechanical-fact-to-memorise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The one mechanical fact to memorise
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2a-worked-examples-cystic-fibrosis-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2a. Worked examples: cystic fibrosis, end to end
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2a. Worked examples: cystic fibrosis, end to end">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-the-stated-reason-not-only-the-verdict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the stated reason, not only the verdict
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-value-sets-answer-a-different-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Value sets answer a different question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-three-traps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The three traps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The three traps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-exception-and-it-is-the-hardest-call-in-the-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The exception, and it is the hardest call in the task
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-how-to-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. How to answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-what-happens-to-your-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What happens to your answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="mondo-mapping-review-a-guide-for-domain-experts">Mondo Mapping Review — a guide for domain experts</h1>
+<p><strong>Who this is for.</strong> Clinicians and domain experts asked to check disease mappings. It assumes
+no knowledge of ontologies, identifiers or SKOS, and it does not teach any. It teaches one
+judgement, which you already have: <em>do these two things mean the same disease?</em></p>
+<p><strong>Why you.</strong> A machine proposes the mappings. Your verdicts are the standard its accuracy is
+measured against — literally: the pipeline's reported precision is agreement with reviewers
+like you. A careful "unsure" is worth more to us than a confident guess.</p>
+<p>Module 1 is also a ~15-minute slide deck built around one running example, with three real pairs
+the audience decides before the reasoning is revealed. This page is the long form behind it, and
+the place new modules get added.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Covers</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Exact and narrow matches: concepts vs codes, the two-question test, value sets, the traps — worked end to end on cystic fibrosis</td>
+<td>this page + deck</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Broad, close and related matches; when to assert nothing</td>
+<td>planned</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Disease vs phenotype vs susceptibility vs gene — the category questions</td>
+<td>planned</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Groupings, subtype families and hierarchy-sensitive calls</td>
+<td>planned</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-the-two-sides-are-different-kinds-of-thing">1. The two sides are different kinds of thing</h2>
+<p>This is the one structural fact worth internalising, because it changes how you read every
+pair.</p>
+<p><strong>Concepts</strong> — Mondo, SNOMED CT, DO. Each entry is <em>one disease</em>, defined by what it is.
+Nothing is a leftover. No two entries are meant to denote the same thing.</p>
+<p><strong>Codes</strong> — ICD-10-CM, LOINC. Each entry is <em>a box you file a case into</em>, for counting and
+billing. Every encounter has to land somewhere, and that requirement forces catch-all boxes
+into existence: "other", "unspecified", "not elsewhere classified". <strong>Those boxes are not
+diseases.</strong> They exist so the classification can be exhaustive.</p>
+<p>ICD is not badly made. It is well made for a different job. Counting and billing need
+exhaustive buckets; integrating knowledge needs defined concepts. The mismatch is structural,
+not sloppiness — and it is the source of most of the hard calls you will see.</p>
+<p>So the question is never <em>"do these two labels mean the same thing?"</em> It is:</p>
+<blockquote>
+<p><strong>Does this box hold exactly this disease — no more, no less?</strong></p>
+</blockquote>
+<hr />
+<h2 id="2-the-method-which-patients-does-the-code-cover">2. The method: which patients does the code cover?</h2>
+<p>Stop reading the labels. Picture the patients each side would include, and compare the two
+groups. There are only two questions.</p>
+<p><strong>Nothing extra</strong> — does everyone the code covers have <em>this</em> disease?
+If no, <strong>the code is broader</strong>.</p>
+<p><strong>Nothing missing</strong> — does everyone with this disease fall <em>somewhere under</em> the code?
+If no, <strong>the code is narrower</strong>.</p>
+<p>Both yes: <strong>exact match</strong>.</p>
+<h3 id="one-word-does-all-the-work">One word does all the work</h3>
+<p><strong>"Covers" means the code and everything filed beneath it.</strong> It does <em>not</em> mean "the code a
+coder would key in".</p>
+<p>Those come apart immediately. Nobody is ever assigned plain <code>E84</code> — a CF patient with pulmonary
+manifestations is coded <code>E84.0</code>. Ask "would this patient get <code>E84</code>?" and you would reject a
+correct exact match. Ask "is this patient somewhere under <code>E84</code>?" and the answer is yes.</p>
+<blockquote>
+<p><strong>If you have seen an earlier version of this guide.</strong> An earlier draft phrased the second
+question as <em>"does everyone with this disease get this code?"</em>. That is wrong, for exactly the
+reason above: it asks about code assignment rather than extension, and it would make every
+heading-level code fail. Use "falls somewhere under".</p>
+</blockquote>
+<p>Differences that are <strong>not</strong> differences: word order, possessives, British/American spelling,
+<code>disease</code> vs <code>disorder</code>, singular vs plural, an eponym against a descriptive name for the same
+entity.</p>
+<h3 id="the-one-mechanical-fact-to-memorise">The one mechanical fact to memorise</h3>
+<p>Your answers get written down as <code>exactMatch</code>, <code>narrowMatch</code> and <code>broadMatch</code>. The word
+<strong>always describes the code</strong>, never the Mondo term. <code>narrowMatch</code> means <em>the code is narrower</em>.</p>
+<p>People reliably get this backwards, because English attaches the adjective to the subject. In
+this notation it attaches to the object.</p>
+<hr />
+<h2 id="2a-worked-examples-cystic-fibrosis-end-to-end">2a. Worked examples: cystic fibrosis, end to end</h2>
+<p>One disease, and every case you will meet. All of these are real, and so is what the machine
+said about them.</p>
+<p>Mondo has <code>cystic fibrosis</code> — an autosomal recessive disorder caused by pathogenic variants in
+<em>CFTR</em>. ICD-10-CM has this neighbourhood:</p>
+<pre><code>E70-E88   Metabolic disorders            ← a RANGE, not a code
+  E84       Cystic fibrosis
+    E84.0     ... with pulmonary manifestations
+    E84.1     ... with intestinal manifestations
+      E84.11    Meconium ileus in cystic fibrosis
+      E84.19    ... with other intestinal manifestations
+    E84.8     ... with other manifestations
+    E84.9     Cystic fibrosis, unspecified
+</code></pre>
+<p><strong>Why does <code>E84.9 Cystic fibrosis, unspecified</code> exist?</strong> No clinician has "unspecified cystic
+fibrosis". It exists because every encounter must be filed somewhere and sometimes the note does
+not record the manifestation. The box is an artefact of needing to be exhaustive — which is the
+concept/code difference, made concrete.</p>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cystic fibrosis / <code>E84</code></td>
+<td><strong>exact</strong></td>
+<td>Its four children are all <em>manifestations of CF</em>, not other diseases. Nothing extra, nothing missing. <strong>Heading level is not a disqualifier.</strong></td>
+</tr>
+<tr>
+<td>cystic fibrosis / <code>E84.0</code></td>
+<td>code <strong>narrower</strong></td>
+<td>Nothing extra — but CF patients with only intestinal disease sit under <code>E84.1</code>. Something missing.</td>
+</tr>
+<tr>
+<td>cystic fibrosis / <code>E84.9</code></td>
+<td>code <strong>narrower</strong></td>
+<td>A residual box, but a residual box <em>inside</em> CF. Everyone in it has CF; most CF patients are not in it. <strong>"Unspecified" is not automatically broader.</strong></td>
+</tr>
+<tr>
+<td>cystic fibrosis / <code>E70-E88</code></td>
+<td><strong>invalid target</strong></td>
+<td>A range, not a code. Nobody is ever assigned it. Reject without considering patients at all.</td>
+</tr>
+<tr>
+<td>cf-associated meconium ileus / <code>E84.11</code></td>
+<td><strong>exact</strong></td>
+<td>Both questions yes. The machine returned <em>no match</em> here — the labels share no identical string ("cystic fibrosis associated meconium ileus" vs "Meconium ileus in cystic fibrosis"). A clinician sees one concept instantly.</td>
+</tr>
+<tr>
+<td>cf-related diabetes / <code>E13 Other specified diabetes mellitus</code></td>
+<td>code <strong>broader</strong></td>
+<td><code>E13</code> also holds post-pancreatectomy and drug-induced diabetes. It is the right place to <em>code</em> CFRD and the wrong thing to call equivalent. <strong>Mondo asserts this one as equivalent — a human wrote it, and it is still wrong.</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Three things that table is designed to teach:</p>
+<ul>
+<li><strong>Depth decides nothing.</strong> <code>E84</code> at heading level is exact; <code>E84.11</code> five characters deep is
+  exact. Only the patients decide.</li>
+<li><strong>"No match" proposals need reviewing as hard as confident ones.</strong> A missed mapping is a gap
+  nobody will notice — you are the only person who will look at that pair.</li>
+<li><strong>Existing mappings are reviewable.</strong> "A human wrote it" is provenance, not proof. Curators
+  work at speed and inherit assertions from other resources.</li>
+</ul>
+<h3 id="check-the-stated-reason-not-only-the-verdict">Check the stated reason, not only the verdict</h3>
+<p>When a proposal tells you <em>why</em> it matched, read that too. Mondo lists
+<em>"pseudomonas aeruginosa, susceptibility to chronic infection by, in cystic fibrosis"</em> as an
+<strong>exact synonym</strong> of cystic fibrosis. It is not one — it is inherited from a gene-centric
+source. A correct verdict resting on a bad synonym is worth flagging, because the same bad
+synonym will produce wrong matches elsewhere.</p>
+<hr />
+<h2 id="3-value-sets-answer-a-different-question">3. Value sets answer a different question</h2>
+<p>Most domain experts arrive with a cohort-definition reflex: <em>which codes would I pull to find
+these patients?</em> That reflex is correct for its own job and it produces confident wrong
+answers on this one.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Finding patients</th>
+<th>Mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The question</td>
+<td>"Which codes should I pull to catch these patients?"</td>
+<td>"Does this one code mean this one disease?"</td>
+</tr>
+<tr>
+<td>The answer</td>
+<td>A <strong>set</strong> of codes, deliberately wide or tight depending on whether you need sensitivity or specificity</td>
+<td><strong>One code at a time</strong>, and about meaning rather than retrieval</td>
+</tr>
+<tr>
+<td>Tuned to</td>
+<td>Your study's purpose</td>
+<td>Nothing — it gets reused by people whose purpose you will never see</td>
+</tr>
+</tbody>
+</table>
+<p>To find CF patients you would pull <code>E84</code> and everything under it, and quite possibly screen
+<code>P09.4 Abnormal findings on neonatal screening for cystic fibrosis</code> charts too. A perfectly good
+value set — and <code>P09.4</code> plainly does not <em>mean</em> cystic fibrosis. It is a screening result, not a
+diagnosis.</p>
+<blockquote>
+<p><strong>"I would use this code to find these patients" is never a reason to answer exact match.</strong></p>
+</blockquote>
+<p>If the code you would actually use is not an exact match, say it is broader or narrower. That
+is useful information, not a failure to answer.</p>
+<hr />
+<h2 id="4-the-three-traps">4. The three traps</h2>
+<p>Nearly every machine error we see has one of these three shapes, and all three share a
+feature: the labels overlap heavily and the extensions do not. That is exactly the case a
+language model handles badly and a clinician handles well.</p>
+<p><strong>The leftover box.</strong> "Other", "unspecified", NEC, NOS. <code>E80.29 Other porphyria</code> is where
+hereditary coproporphyria gets coded — the disease is filed there, and the box is still not the
+disease.</p>
+<p><strong>Two diseases in one code.</strong> <code>G71.01 Duchenne or Becker muscular dystrophy</code> covers both, so it
+is broader than either, by construction.</p>
+<p><strong>A code above your subtype.</strong> <code>E24 Cushing's syndrome</code> also holds Nelson's, drug-induced and
+ectopic-ACTH Cushing's. Check whether a subtype-specific code exists before accepting the family
+code — for Cushing disease due to pituitary adenoma, <code>E24.0 Pituitary-dependent Cushing's
+disease</code> exists and is the right target. The machine asserted <code>E24</code> as an exact match at 0.88
+confidence; it was wrong.</p>
+<p>Compare <code>E24</code> with <code>E84</code>. <strong>Same shape</strong> — a heading with children — and opposite answers:
+<code>E84</code>'s children are manifestations of one disease, <code>E24</code>'s children <em>are</em> different diseases.
+Nothing about the label or the depth tells you which situation you are in. Only reading the
+children does.</p>
+<h3 id="the-exception-and-it-is-the-hardest-call-in-the-task">The exception, and it is the hardest call in the task</h3>
+<p><strong>Wording alone never settles it.</strong> <code>E76.21 Morquio mucopolysaccharidoses</code> divides only into
+Morquio A, Morquio B and unspecified — its patients are exactly the MPS IV patients, so it <em>is</em>
+an exact match, "unspecified" child and all.</p>
+<p>Do not leave with the rule "unspecified means no". The instruction is: <strong>look at what a code's
+own subdivisions actually are</strong>, not at what its label sounds like. If you cannot tell, that is
+a legitimate "unsure" and we would rather have it flagged than guessed.</p>
+<hr />
+<h2 id="5-how-to-answer">5. How to answer</h2>
+<p>For each pair, we want three things.</p>
+<ol>
+<li><strong>A verdict</strong>: exact match · the code is narrower · the code is broader · related but
+   neither · no suitable code.</li>
+<li><strong>One sentence</strong>, naming the code and what makes it right or wrong. "No suitable match" on
+   its own is not usable — say what the closest code was and why it fails.</li>
+<li><strong>How sure you are.</strong> Say "unsure" freely.</li>
+</ol>
+<p>Two rules that matter more than they look:</p>
+<ul>
+<li><strong>Ambiguity is not a match.</strong> Two codes equally defensible means <em>neither</em>. Record that, do
+  not pick one. A recorded absence is honest; an arbitrary choice is a crosswalk nobody can
+  trust.</li>
+<li><strong>A wrong exact match is worse than a gap.</strong> It silently pulls the wrong patients into
+  someone else's study, years later, with nothing to signal the error. A gap is visible and
+  fixable.</li>
+</ul>
+<hr />
+<h2 id="6-what-happens-to-your-answer">6. What happens to your answer</h2>
+<p>Your verdict is recorded against the mapping with the reason you gave, and it is used three
+ways: to correct that row; to measure the machine (reviewer agreement is the pipeline's
+reported precision); and to find systematic errors — when several reviewers reject the same
+<em>kind</em> of mapping, that becomes a rule the machine applies from then on.</p>
+<p>Those rules are a published set with stable identifiers, so a mapping can cite the reasoning it
+rests on rather than asserting a bare answer. You do not need to learn them to review, and the
+<a href="../maprule/">rule registry</a> is there if you ever want to see what your verdicts turn into.</p>
+<p>For the machinery behind all of this, see <a href="../alignment/">Ontology alignment</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "content.code.copy", "navigation.instant", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
